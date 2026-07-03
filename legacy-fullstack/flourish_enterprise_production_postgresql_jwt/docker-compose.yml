@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: flourish-postgres
+    environment:
+      POSTGRES_DB: flourish_erp
+      POSTGRES_USER: flourish_user
+      POSTGRES_PASSWORD: ChangeThisStrongPassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  flourish-app:
+    build: .
+    container_name: flourish-enterprise-suite
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      DATABASE_URL: postgres://flourish_user:ChangeThisStrongPassword@postgres:5432/flourish_erp
+      JWT_SECRET: change_this_to_a_very_long_random_secret_key
+      JWT_EXPIRES_IN: 7d
+      BACKUP_CRON: "0 2 * * *"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./server/uploads:/app/server/uploads
+      - ./server/backups:/app/server/backups
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

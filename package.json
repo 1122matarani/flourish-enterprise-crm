@@ -1,0 +1,19 @@
+{
+  "name": "flourish-enterprise-suite-modern-stack",
+  "private": true,
+  "version": "3.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "docker compose up -d postgres redis && npm run dev:api & npm run dev:web",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build": "npm --workspace apps/web run build && npm --workspace apps/api run build",
+    "db:migrate": "npm --workspace packages/database run migrate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

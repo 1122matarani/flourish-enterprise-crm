@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Flourish CRM FINAL Final</title><link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#281668">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flourish CRM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head><body>
+<div id="loginScreen" class="login flourish-login-simple">
+  <div class="flourish-login-bg"></div>
+  <div class="flourish-wave wave-a"></div>
+  <div class="flourish-wave wave-b"></div>
+
+  <div class="fl-login-wrap">
+    <div class="fl-login-brand">
+      <img id="loginLogoA" class="fl-login-logo" alt="Flourish Digital Pvt. Ltd.">
+      <h1>Flourish Digital Pvt. Ltd.</h1>
+      <p>Enterprise Automation Suite</p>
+    </div>
+
+    <div class="fl-login-card">
+      <div class="fl-card-head">
+        <h2>Welcome Back</h2>
+        <p>Select your dashboard role and sign in securely.</p>
+      </div>
+
+      <div class="role-select-grid">
+        <button class="role-card active demoBtn" data-r="super" data-e="super@company.com" type="button">
+          <span class="role-ico">👑</span><b>Super Admin</b><small>Full company control</small>
+        </button>
+        <button class="role-card demoBtn" data-r="manager" data-e="manager@branch.com" type="button">
+          <span class="role-ico">🏢</span><b>Manager</b><small>Branch operations</small>
+        </button>
+        <button class="role-card demoBtn" data-r="employee" data-e="employee@company.com" type="button">
+          <span class="role-ico">👤</span><b>Employee</b><small>Tasks & attendance</small>
+        </button>
+        <button class="role-card demoBtn" data-r="sales" data-e="sales@company.com" type="button">
+          <span class="role-ico">📈</span><b>Sales</b><small>Leads & meetings</small>
+        </button>
+        <button class="role-card demoBtn wide" data-r="client" data-e="client@tech.com" type="button">
+          <span class="role-ico">🤝</span><b>Client</b><small>Work reports & invoices</small>
+        </button>
+      </div>
+
+      <label>Dashboard Role</label>
+      <select id="loginRole">
+        <option value="super">Super Admin Dashboard</option>
+        <option value="manager">Manager Dashboard</option>
+        <option value="employee">Employee Dashboard</option>
+        <option value="sales">Sales Dashboard</option>
+        <option value="client">Client Dashboard</option>
+      </select>
+
+      <label>Email / Login</label>
+      <div class="fl-input">
+        <span>✉</span>
+        <input id="loginEmail" value="super@company.com" autocomplete="username">
+      </div>
+
+      <label>Password</label>
+      <div class="fl-input">
+        <span>🔒</span>
+        <input id="loginPass" type="password" value="" autocomplete="current-password">
+        <button type="button" id="togglePass">Show</button>
+      </div>
+
+      <div class="fl-row">
+        <label class="remember"><input type="checkbox"> Remember me</label>
+        <a href="#" id="forgotLink">Forgot Password?</a>
+      </div>
+
+      <button class="btn full fl-login-btn" id="loginBtn">Login Dashboard →</button>
+
+      <div class="fl-secure">🔐 Secure dashboard access • Demo password: <b></b></div>
+    </div>
+
+    <div class="fl-copy">© 2026 Flourish Digital Pvt. Ltd. All rights reserved.</div>
+  </div>
+</div>
+
+<div id="appScreen" class="app"><aside class="sidebar"><div class="sidelogo"><img id="sideLogo" class="logo"></div><div class="user"><img id="avatar" class="avatar"><div><b id="userName"></b><br><span id="userRole" class="small"></span></div></div><div id="nav" class="nav"></div></aside><main class="main"><div class="topbar"><div><h2 id="pageTitle">Dashboard</h2><div id="topLine" class="small"></div></div><div class="top-actions"><button class="btn secondary mobile-menu-btn" id="mobileMenuBtn">☰</button><input id="searchInput" class="search" placeholder="Search..."><button class="btn secondary" id="themeBtn">🌗 Light/Dark</button><button class="btn secondary" id="notificationBtn">🔔 <span id="notiCount">0</span></button><button class="btn red" id="logoutBtn">Logout</button></div></div><section id="sec_dashboard" class="section active"></section><section id="sec_branches" class="section"></section><section id="sec_employees" class="section"></section><section id="sec_clients" class="section"></section><section id="sec_packages" class="section"></section><section id="sec_tasks" class="section"></section><section id="sec_attendance" class="section"></section><section id="sec_leave" class="section"></section><section id="sec_expenses" class="section"></section><section id="sec_sales" class="section"></section><section id="sec_payroll" class="section"></section><section id="sec_invoices" class="section"></section><section id="sec_reports" class="section"></section><section id="sec_notifications" class="section"></section><section id="sec_settings" class="section"></section><div class="section" id="sec_workcalendar"></div><div class="section" id="sec_reminders"></div><div class="section" id="sec_rules"></div><div class="section" id="sec_documents"></div><div class="section" id="sec_users"></div><div class="section" id="sec_credentials"></div><div class="section" id="sec_mypayroll"></div></main></div>
+
+<div class="mobile-bottom-nav" id="mobileBottomNav"></div>
+<button class="mobile-fab" id="mobileFab">＋</button>
+<div class="mobile-fab-menu" id="mobileFabMenu">
+  <button data-quick="tasks">Assign / View Task</button>
+  <button data-quick="expenses">Add Expense</button>
+  <button data-quick="invoices">Create Invoice</button>
+  <button data-quick="settings">Profile</button>
+</div>
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle"></h3><span class="close" id="modalClose">×</span></div><div id="modalBody"></div></div></div>
+<script src="js/app.js"></script><div class="final-watermark">Flourish Digital Enterprise Suite • Final Build</div>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){if(!document.getElementById('serverStatusFinal')){var d=document.createElement('div');d.id='serverStatusFinal';d.className='server-status-final';d.textContent='Server Sync Ready';document.body.appendChild(d);}},1200);});
+</script>
+
+</body></html>

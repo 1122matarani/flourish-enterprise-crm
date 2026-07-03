@@ -1,0 +1,17 @@
+{
+  "name": "flourish-autopilot-crm",
+  "version": "final.1.0.0",
+  "description": "Flourish Digital AutoPilot CRM - static HTML CSS JS project",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "open": "npx serve ."
+  },
+  "keywords": ["crm", "dashboard", "payroll", "invoice", "attendance"],
+  "author": "Flourish Digital",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

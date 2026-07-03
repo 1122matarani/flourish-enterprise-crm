@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "role": "super",
+      "email": "admin@flourishdigital.in",
+      "pass": "123456",
+      "name": "Super Admin",
+      "status": "Active",
+      "color": "#281668",
+      "photo": ""
+    }
+  ],
+  "branches": [],
+  "employees": [],
+  "clients": [],
+  "packages": [],
+  "tasks": [],
+  "workCalendar": [],
+  "attendance": [],
+  "leaves": [],
+  "payroll": [],
+  "invoices": [],
+  "expenses": [],
+  "leads": [],
+  "notificationsEx": [],
+  "clientCredentials": [],
+  "employeeDocs": [],
+  "rules": [],
+  "trash": [],
+  "auditLogs": []
+}

@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role { SUPER MANAGER EMPLOYEE SALES CLIENT }
+model User { id String @id @default(cuid()) email String @unique password String name String role Role status String @default("Active") createdAt DateTime @default(now()) updatedAt DateTime @updatedAt }
+model Branch { id String @id @default(cuid()) name String city String? address String? createdAt DateTime @default(now()) }
+model Employee { id String @id @default(cuid()) name String employeeId String? @unique branchId String? designation String? salary Float @default(0) createdAt DateTime @default(now()) }
+model Client { id String @id @default(cuid()) name String branchId String? packageId String? status String @default("Active") createdAt DateTime @default(now()) }
+model Task { id String @id @default(cuid()) title String clientId String? employeeId String? status String @default("Pending") deadline DateTime? createdAt DateTime @default(now()) }
+model Attendance { id String @id @default(cuid()) employeeId String date DateTime punchIn DateTime? punchOut DateTime? status String? photoUrl String? location String? }
+model Payroll { id String @id @default(cuid()) employeeId String month String basic Float @default(0) incentive Float @default(0) bonus Float @default(0) deduction Float @default(0) netPayable Float @default(0) status String @default("Pending") }
+model Notification { id String @id @default(cuid()) userId String? title String message String read Boolean @default(false) createdAt DateTime @default(now()) }

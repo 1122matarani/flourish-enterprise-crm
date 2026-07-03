@@ -1,0 +1,5 @@
+{
+  "name": "@flourish/shared",
+  "version": "3.0.0",
+  "main": "src/index.ts"
+}
